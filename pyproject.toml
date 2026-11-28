@@ -1,0 +1,16 @@
+[project]
+name = "ComfyUI-RayAttention"
+description = "Spatiotemporal Block-Multipole Tensor-Core Attention (Ray Attention), compressed GGUF DiT loader, and Zero-Merge LoRA V3 custom nodes for ComfyUI."
+version = "1.0.0"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/Cyrostar/ComfyUI-RayAttention"
+Issues = "https://github.com/Cyrostar/ComfyUI-RayAttention/issues"
+
+[tool.comfy]
+PublisherId = "cyrostar"
+DisplayName = "ComfyUI-RayAttention"

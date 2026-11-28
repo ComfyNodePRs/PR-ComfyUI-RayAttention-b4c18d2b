@@ -1,0 +1,3 @@
+# `ray-attn` uses pre-compiled PEP-384 (`cp310-abi3`) CUDA wheels matched to your
+# installed PyTorch + CUDA build via `install.py` (executed automatically by ComfyUI Manager,
+# or manually via `python install.py`).

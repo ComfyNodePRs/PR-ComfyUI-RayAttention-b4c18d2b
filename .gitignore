@@ -1,0 +1,34 @@
+# Byte-compiled / optimized / native binaries
+__pycache__/
+*.py[codz]
+*$py.class
+*.so
+*.pyd
+*.dll
+*.dylib
+
+# Distribution / packaging
+build/
+dist/
+wheels/
+*.whl
+*.egg-info/
+*.egg
+
+# Environments & caches
+.env
+.envrc
+.venv/
+env/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+pip-log.txt
+
+# Editor / OS metadata
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate V3 Nodes & Wheel Resolver
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Verify Python syntax, metadata & standalone hygiene
+        run: |
+          python -m compileall -q .
+          python install.py --self-test
+          python - <<'PY'
+          import re
+          import subprocess
+          import tomllib
+
+          with open("pyproject.toml", "rb") as fh:
+              cfg = tomllib.load(fh)
+          proj = cfg["project"]
+          comfy = cfg["tool"]["comfy"]
+          assert proj["name"] == "ComfyUI-RayAttention", proj["name"]
+          assert proj["version"] == "1.0.0", proj["version"]
+          assert comfy["PublisherId"] == "cyrostar", comfy["PublisherId"]
+          assert comfy["DisplayName"] == "ComfyUI-RayAttention", comfy["DisplayName"]
+          print("pyproject.toml metadata OK:", proj["name"], proj["version"])
+
+          bad_re = re.compile(r"(ARTHA_|_studio|(?<![A-Za-z0-9_])[A-Za-z]:\\\\|/Users/|C:\\Users)")
+          tracked = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
+          for rel in tracked:
+              if rel == ".github/workflows/ci.yml":
+                  continue
+              with open(rel, "r", encoding="utf-8", errors="ignore") as fh:
+                  for lineno, line in enumerate(fh, 1):
+                      if bad_re.search(line):
+                          raise SystemExit(f"Hygiene violation at {rel}:{lineno}: {line.strip()}")
+          print(f"Standalone hygiene check passed ({len(tracked)} tracked files).")
+          PY
