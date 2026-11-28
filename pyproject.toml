@@ -14,3 +14,5 @@ Issues = "https://github.com/Cyrostar/ComfyUI-RayAttention/issues"
 [tool.comfy]
 PublisherId = "cyrostar"
 DisplayName = "ComfyUI-RayAttention"
+Icon = "https://raw.githubusercontent.com/Cyrostar/ComfyUI-RayAttention/refs/heads/main/web/js/img/logo.png"
+Banner = "https://raw.githubusercontent.com/Cyrostar/ComfyUI-RayAttention/refs/heads/main/web/js/img/banner.png"
